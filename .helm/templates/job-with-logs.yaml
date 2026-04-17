@@ -11,7 +11,7 @@ spec:
   template:
     metadata:
       labels:
-        job-name: {{ .Release.Name }}-logs
+        job-name: {{ .Release.Name }}-logs-{{ .Release.Revision }}
     spec:
       restartPolicy: Never
       containers:
