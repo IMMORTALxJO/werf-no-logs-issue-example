@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-logs
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        job-name: {{ .Release.Name }}-logs
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: logs
+          image: busybox:1.35
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "echo CONTAINER LOGS HERE"]
