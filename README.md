@@ -1,34 +1,32 @@
-# Werf Example Project
+# Werf --no-pod-logs issue example
 
-This project demonstrates deploying an nginx container using werf.
+Werf converge has option:
+```
+      --no-pod-logs=false
+            Disable Pod logs collection and printing (default $WERF_NO_POD_LOGS or false)
+```
 
-## Prerequisites
+But that doesn't work.
 
-- werf installed
-- Kubernetes cluster access
-- Docker (if needed, but not for this example)
+### --no-pod-logs
 
-## Deployment
+```
+➜ werf converge --no-pod-logs
+Version: v2.65.4
+...
+┌ Logs for Pod/werf-example-logs-9-4dvz5, container/logs
+│ CONTAINER LOGS HERE
+└ Logs for Pod/werf-example-logs-9-4dvz5, container/logs
+```
 
-1. Initialize git repository if not already:
-   ```
-   git init
-   git add .
-   git commit -m "Initial commit"
-   ```
+### WERF_NO_POD_LOGS env var
 
-2. Deploy using werf:
-   ```
-   werf converge
-   ```
+```
+➜ WERF_NO_POD_LOGS=true werf converge
+Version: v2.65.4
+...
+┌ Logs for Pod/werf-example-logs-10-n7v6t, container/logs
+│ CONTAINER LOGS HERE
+└ Logs for Pod/werf-example-logs-10-n7v6t, container/logs
+```
 
-This will deploy a single nginx container to your Kubernetes cluster.
-
-## Structure
-
-- `werf.yaml`: Werf configuration file defining the nginx image from Docker Hub
-- `.helm/`: Helm chart directory
-  - `Chart.yaml`: Chart metadata
-  - `templates/`: Kubernetes manifests
-    - `deployment.yaml`: Nginx deployment
-    - `service.yaml`: Nginx service
